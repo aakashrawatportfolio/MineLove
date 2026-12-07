@@ -328,6 +328,58 @@
 
       .button { transition: none; }
     }
+
+    .page .gratitude {
+      padding: 14px 18px;
+      border-inline-start: 3px solid #ba647c;
+      border-radius: 0 14px 14px 0;
+      background: #f9e8ed;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .page.is-arriving {
+        animation: paper-arrival 690ms cubic-bezier(.22, 1, .36, 1) both;
+      }
+
+      .page.is-arriving > h2 {
+        animation: title-arrival 700ms 75ms ease both;
+      }
+
+      .seal {
+        animation: arrive 750ms ease both, seal-glow 3.2s 850ms ease-in-out infinite alternate;
+      }
+
+      .proposal:not(:has(details[open])) summary {
+        animation: question-glow 2.8s ease-in-out infinite;
+      }
+
+      details[open] .question {
+        animation: arrive 700ms 100ms ease both;
+      }
+
+      details[open] .signature {
+        animation: arrive 650ms 240ms ease both;
+      }
+
+      @keyframes paper-arrival {
+        from { opacity: .6; transform: translateY(22px) rotate(-.45deg); }
+        to { opacity: 1; transform: translateY(0) rotate(0); }
+      }
+
+      @keyframes title-arrival {
+        from { transform: translateY(7px); }
+        to { transform: translateY(0); }
+      }
+
+      @keyframes seal-glow {
+        from { box-shadow: 0 9px 22px #93375138, inset 0 0 0 4px #ffffff25; }
+        to { box-shadow: 0 12px 34px #93375164, inset 0 0 0 4px #ffffff40; }
+      }
+
+      @keyframes question-glow {
+        50% { box-shadow: 0 0 0 7px #8e36531c, 0 8px 20px #70273f26; }
+      }
+    }
   </style>
 </head>
 
@@ -404,7 +456,7 @@
           </p>
         </blockquote>
 
-        <figcaption>~lafzon_ka_safar_20</figcaption>
+       
       </figure>
     </section>
 
@@ -434,7 +486,7 @@
       </p>
 
       <p>
-        Agar Allah humein ek zindagi saath de, I want to keep choosing you
+        I want us to build that life together and keep choosing each other
         through the easy days, the difficult conversations, and all the
         years in between.
       </p>
@@ -442,6 +494,21 @@
 
     <section class="page" aria-labelledby="promise-title">
       <h2 id="promise-title">Mera promise</h2>
+
+      <p class="gratitude">
+        Thank you for being with me, baby. Tum busy days mein bhi mere liye
+        time nikaalti ho, meri baat sunti ho, aur mujhe feel karati ho ki
+        main tumhare liye important hoon. I notice those little things,
+        and they mean a lot to me.
+      </p>
+
+      <p>
+        I hope we both keep making that same effort for each other. Mujhe
+        hum dono pe bharosa hai. I promise I’ll do my part too. Main
+        tumhare liye time nikaalunga, tumhari baat sununga, aur jab tumhe
+        meri zaroorat ho, tumhare saath rahunga. I’m with you on the good
+        days and the difficult ones, always. ❤️
+      </p>
 
       <p>
         I know it takes time to trust someone with something this big.
@@ -497,6 +564,19 @@
     const proposal = document.getElementById('proposal');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let progressFrame = 0;
+
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const pages = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-arriving');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -35px 0px' });
+
+      document.querySelectorAll('.page').forEach(page => pages.observe(page));
+    }
+
 
     function updateProgress() {
       const distance = document.documentElement.scrollHeight - window.innerHeight;
