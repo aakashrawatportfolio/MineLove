@@ -1,248 +1,549 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>For My Princess</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e1e6">
+  <title>Can I Hold Your Hand Forever? ♡</title>
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #432b34;
+      --muted: #71545e;
+      --rose: #8e3653;
+      --rose-dark: #70273f;
+      --paper: #fffaf3;
+      --line: #ebcfd4;
+      --gold: #9b6b40;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-html, body {
-  width: 100%;
-  min-height: 100%;
-  overflow-x: hidden;
-}
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-body {
-  font-family: "Poppins", Arial, sans-serif;
-  background: radial-gradient(circle at top left, #ff8ab3, #7b2ff7 42%, #130f40 100%);
-  color: #fff;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.love-section {
-  min-height: 100svh;
-  padding: 24px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: clip;
+      color: var(--ink);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 4% 0%, #fff2dc, transparent 35rem),
+        radial-gradient(ellipse at 100% 35%, #e9cde8, transparent 42rem),
+        linear-gradient(155deg, #fae5ea, #f3cdda 54%, #f9e4de);
+    }
 
-.heart {
-  position: fixed;
-  bottom: -80px;
-  font-size: clamp(22px, 8vw, 42px);
-  opacity: 0.22;
-  animation: floatHeart 12s linear infinite;
-  z-index: 1;
-  pointer-events: none;
-}
+    .read-progress {
+      position: fixed;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #c36f87, #dfaa7d);
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+    }
 
-.heart:nth-child(1) { left: 8%; animation-delay: 0s; }
-.heart:nth-child(2) { left: 24%; animation-delay: 2s; }
-.heart:nth-child(3) { left: 45%; animation-delay: 4s; }
-.heart:nth-child(4) { left: 66%; animation-delay: 1s; }
-.heart:nth-child(5) { left: 84%; animation-delay: 3s; }
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
 
-@keyframes floatHeart {
-  from { transform: translateY(0) rotate(0deg); }
-  to { transform: translateY(-120vh) rotate(360deg); }
-}
+    .hearts span {
+      position: absolute;
+      bottom: -3rem;
+      left: var(--left);
+      color: #ab5470;
+      font: var(--size)/1 var(--serif);
+      opacity: 0;
+      animation: drift var(--time) linear var(--delay) infinite;
+    }
 
-.love-card {
-  width: 100%;
-  max-width: 960px;
-  padding: clamp(18px, 5vw, 54px);
-  border-radius: clamp(20px, 5vw, 34px);
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255,255,255,0.25);
-  box-shadow: 0 25px 70px rgba(0,0,0,0.35);
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  animation: fadeUp 1.1s ease;
-}
+    @keyframes drift {
+      0%   { opacity: 0; transform: translate(0, 0) rotate(-12deg); }
+      20%, 68% { opacity: 0.32; }
+      100% { opacity: 0; transform: translate(36px, -120vh) rotate(22deg); }
+    }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(35px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .story {
+      position: relative;
+      width: min(calc(100% - 28px), 780px);
+      margin-inline: auto;
+      padding-block: clamp(34px, 8vw, 90px);
+    }
 
-.tag {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 16px;
-  padding: 9px 18px;
-  border-radius: 50px;
-  background: rgba(255,255,255,0.2);
-  color: #ffe6f1;
-  font-size: clamp(13px, 3.5vw, 16px);
-  font-weight: 700;
-  text-align: center;
-}
+    .cover {
+      min-height: min(560px, 72svh);
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      padding: 28px 10px 48px;
+      text-align: center;
+    }
 
-.love-title {
-  text-align: center;
-  font-size: clamp(28px, 8vw, 54px);
-  line-height: 1.15;
-  margin-bottom: 24px;
-  background: linear-gradient(90deg, #fff, #ffd700, #ff9ecb, #fff);
-  background-size: 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine 5s linear infinite;
-  word-break: break-word;
-}
+    .cover > * {
+      animation: arrive 750ms ease both;
+    }
 
-@keyframes shine {
-  from { background-position: 0%; }
-  to { background-position: 300%; }
-}
+    .cover h1 { animation-delay: 100ms; }
+    .cover p  { animation-delay: 200ms; }
+    .cover a  { animation-delay: 300ms; }
 
-.letter {
-  background: rgba(255,255,255,0.12);
-  border-radius: clamp(18px, 5vw, 28px);
-  padding: clamp(16px, 4.5vw, 38px);
-  border: 1px solid rgba(255,255,255,0.18);
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-.letter p {
-  font-size: clamp(15px, 4vw, 18px);
-  line-height: 1.75;
-  color: #fff;
-  margin-bottom: 20px;
-  text-align: left;
-}
+    .seal {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 22px;
+      border: 1px solid #fff9;
+      border-radius: 50%;
+      color: #fff;
+      background: radial-gradient(circle at 30% 24%, #d98a9d, #913951 70%);
+      box-shadow: 0 9px 22px #93375138, inset 0 0 0 4px #ffffff25;
+      font: 1.8rem/1 var(--serif);
+    }
 
-.letter p:first-child {
-  font-size: clamp(20px, 5vw, 24px);
-  font-weight: 700;
-  color: #ffd700;
-}
+    h1, h2, .poem, .question, .signature {
+      font-family: var(--serif);
+    }
 
-.highlight {
-  color: #ffd700;
-  font-weight: 800;
-}
+    h1, h2 {
+      margin: 0;
+      font-weight: 400;
+      text-wrap: balance;
+    }
 
-.signature {
-  margin-top: clamp(26px, 6vw, 45px);
-  text-align: right;
-  font-family: cursive;
-  font-size: clamp(28px, 8vw, 42px);
-  line-height: 1.25;
-  color: #ffd700;
-  animation: pulse 2s infinite;
-}
+    h1 {
+      max-width: 11ch;
+      color: #5b2a3b;
+      font-size: clamp(2.9rem, 10vw, 6.1rem);
+      line-height: 0.99;
+      letter-spacing: -0.062em;
+    }
 
-@keyframes pulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
-}
+    .cover p {
+      max-width: 34ch;
+      margin: 18px 0 24px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
 
-@media (max-width: 480px) {
-  body {
-    background: radial-gradient(circle at top, #ff8ab3, #7b2ff7 48%, #130f40 100%);
-  }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: white;
+      background: var(--rose);
+      box-shadow: 0 8px 20px #70273f26;
+      font: 650 0.95rem/1.4 var(--sans);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 200ms ease, box-shadow 200ms ease;
+    }
 
-  .love-section {
-    align-items: flex-start;
-    padding: 18px 10px;
-  }
+    .button:hover {
+      background: var(--rose-dark);
+      box-shadow: 0 12px 25px #70273f3b;
+    }
 
-  .love-card {
-    padding: 18px 12px;
-    border-radius: 22px;
-  }
+    .button:focus-visible {
+      outline: 3px solid var(--rose);
+      outline-offset: 4px;
+    }
 
-  .letter {
-    padding: 16px 12px;
-  }
+    .page {
+      position: relative;
+      margin-top: clamp(16px, 4vw, 28px);
+      padding: clamp(24px, 6vw, 58px);
+      border: 1px solid #fff;
+      border-radius: clamp(20px, 5vw, 32px);
+      background: var(--paper);
+      box-shadow: inset 0 0 0 6px #f8ece8, 0 18px 45px #75394b15;
+      scroll-margin-top: 18px;
+    }
 
-  .letter p {
-    line-height: 1.65;
-    margin-bottom: 18px;
-  }
+    .page h2 {
+      margin-bottom: 20px;
+      color: var(--rose);
+      font-size: clamp(1.85rem, 5.8vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.042em;
+    }
 
-  .signature {
-    text-align: center;
-  }
-}
+    .page p {
+      margin: 0 0 1.15em;
+      font-size: clamp(1rem, 2.7vw, 1.1rem);
+      line-height: 1.78;
+      overflow-wrap: anywhere;
+    }
 
-@media (max-width: 360px) {
-  .love-title {
-    font-size: 26px;
-  }
+    .page p:last-child {
+      margin-bottom: 0;
+    }
 
-  .letter p {
-    font-size: 14px;
-  }
-}
-</style>
+    .page strong {
+      color: var(--rose-dark);
+    }
+
+    .poem-page {
+      text-align: center;
+      background: #fff9ee;
+    }
+
+    .ornament {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font: 1.8rem/1 var(--serif);
+    }
+
+    .poem-page figure,
+    .poem-page blockquote {
+      margin: 0;
+    }
+
+    .poem {
+      color: #604136;
+    }
+
+    .poem p {
+      font-size: clamp(1.13rem, 4.6vw, 1.7rem);
+      line-height: 1.55;
+    }
+
+    .poem-page figcaption {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .proposal {
+      text-align: center;
+      background: linear-gradient(145deg, #fffaf3, #fff0f4);
+    }
+
+    .proposal > p {
+      max-width: 44ch;
+      margin-inline: auto;
+    }
+
+    .proposal summary {
+      width: fit-content;
+      max-width: 100%;
+      margin: 4px auto 0;
+      list-style: none;
+    }
+
+    .proposal summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .when-open,
+    details[open] .when-closed {
+      display: none;
+    }
+
+    details[open] .when-open {
+      display: inline;
+    }
+
+    .answer {
+      position: relative;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    details[open] .answer {
+      animation: arrive 550ms ease both;
+    }
+
+    .answer .question {
+      margin-bottom: 16px;
+      color: var(--rose-dark);
+      font-size: clamp(2.05rem, 7vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: -0.05em;
+      text-wrap: balance;
+    }
+
+    .answer .signature {
+      margin-top: 22px;
+      color: var(--rose);
+      font-size: clamp(1.18rem, 4vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .burst {
+      position: fixed;
+      z-index: 6;
+      top: var(--top);
+      left: var(--left);
+      color: var(--rose);
+      font: 1.4rem/1 var(--serif);
+      pointer-events: none;
+      animation: burst-out 850ms ease-out forwards;
+    }
+
+    @keyframes burst-out {
+      from { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      to {
+        opacity: 0;
+        transform: translate(
+          calc(-50% + var(--x)), calc(-50% + var(--y))
+        ) rotate(var(--turn)) scale(1.1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .cover > *,
+      .hearts span,
+      details[open] .answer {
+        animation: none;
+      }
+
+      .button { transition: none; }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
-<div class="heart">❤️</div>
-<div class="heart">💖</div>
-<div class="heart">💕</div>
-<div class="heart">❤️</div>
-<div class="heart">💗</div>
-
-<section class="love-section">
-  <div class="love-card">
-
-    <span class="tag">For My princesssss</span>
-
-    <h1 class="love-title">To myyy gorgeousssss babyyyyyy❤️</h1>
-
-    <div class="letter">
-      <p>My Precious babyyyy,</p>
-
-      <p>
-        I loveeee youuuuu sooooo muchhhhhhhh babyyyyyyy😚😚😚😚💗💗💗💗
-        <span class="highlight">YOU HAVE MY WHOLE HEART💗💗</span>
-        You might know that i loveeeee youuu sooo muchhhhh but you don't know HOW MUCH,
-        and that i can't even explain to youuuu.
-      </p>
-
-      <p>
-        But i would stop listenting to music to talk to you, i would check my phone while working at the office
-        to check if you texted me, i would let you touch my laptop, i will dance in the rain with you,
-        and most importantly i will let you be by my side for our rest our live.
-        I have been alone for a long time now and i have absolutely loved it but now since you have come into my life
-        i have been the happiest that i have ever been. Now i can't go more than 5-6 hours without talking to youuuu.
-        💗💗💗💗💗💗💗💗💗
-      </p>
-
-      <p>
-        I loveeeee youuuu to the moon and backkkkk babyyyyyy 💗💗💗💗💗
-      </p>
-
-      <p><b>IIIIIIIIIIIIIII LLLLLLLLLLLLLLLLLLLLOOOOOOOOOOOOOOOOOOOVVVVVVVVVVVVVVVVEEEEEEEEEEEEE YYYYYYYYYYYYYYYYYOOOOOOOOOOOOOOOOOOOOOOOUUUUUUUUUU</b></p>
-
-      <p><b>IIIIIIIIIIIIIII MMMMMMMIIIIIIIISSSSSSSSSSSSSSSSSSS YYYYYYYYYYYYYOOOOOOOOOOUUUUUUUUUUUU SSSSSSSSSSSSSOOOOOOOOOOOOOOOOOOOOO MMMMMMMMMMMMMMMMMMMMMMUUUUUUUUUUUUUUUCCCCCCCCCCCCCCCCCCCCCCCCCCCHHHHHHHHHHHHHHHHHHHHHHHH</b></p>
-
-      <p>mmmmmmuuuuuuwwwwwwwwwwaaaaaaaahhhhhhhhhhhhhhhhhhhhhhhhhhhhh😚😚😚😚😚😚😚😚💋💋💋💋💋💋💋💋💋💋💋💋</p>
-
-      <div class="signature">
-        Forever Yours,<br />
-        Boyfiiieeeeee 💗
-      </div>
-    </div>
-
+  <div class="hearts" aria-hidden="true">
+    <span style="--left: 7%; --size: 28px; --time: 14s; --delay: -6s;">♡</span>
+    <span style="--left: 20%; --size: 22px; --time: 17s; --delay: -12s;">♡</span>
+    <span style="--left: 39%; --size: 17px; --time: 15s; --delay: -3s;">♡</span>
+    <span style="--left: 75%; --size: 26px; --time: 16s; --delay: -9s;">♡</span>
+    <span style="--left: 92%; --size: 35px; --time: 19s; --delay: -14s;">♡</span>
   </div>
-</section>
 
+  <main class="story">
+    <header class="cover">
+      <span class="seal" aria-hidden="true">♡</span>
+      <h1>It Started on Instagram</h1>
+      <p>And now you’re the person I want to tell everything to.</p>
+      <a class="button" href="#letter">
+        Read my letter <span aria-hidden="true">↓</span>
+      </a>
+    </header>
+
+    <article class="page" id="letter" aria-labelledby="letter-title">
+      <h2 id="letter-title">My love,</h2>
+
+      <p>
+        Hum Instagram pe mile the. Us waqt mujhe bilkul idea nahi tha ki
+        tumhara naam screen pe dekh ke ek din mujhe itni khushi hogi. Ab
+        office mein kaam karte hue bhi phone check karta hoon ki tumhara
+        message aaya ya nahi. Kabhi koi silly si baat hoti hai toh sochta
+        hoon, <em>yeh isko batana hai.</em>
+      </p>
+
+      <p>
+        I’ve never felt this way before, and I really like how being with you
+        feels. Tumhare saath baat karte hue mujhe apni baatein samjhaane ke
+        liye perfect words nahi dhoondhne padte. Aur kabhi hum dono ke paas
+        kuch khaas kehne ko na ho, tab bhi mann karta hai thodi der aur call
+        pe raho.
+      </p>
+
+      <p>
+        I want to hold your hand on long walks, kiss you when you’re
+        smiling, and hug you a little longer on the days you’ve had enough.
+        I want to watch movies with you and miss half the plot because we
+        kept talking. Tumhare saath baarish mein dance bhi karna hai. Aur
+        someday, jab hum dono ready ho, I want us to tell everyone how this
+        happened, starting with <strong>“Hum Instagram pe mile the.”</strong>
+      </p>
+    </article>
+
+    <section class="page poem-page" aria-labelledby="poem-title">
+      <span class="ornament" aria-hidden="true">❦</span>
+      <h2 id="poem-title">Kuch lafz tumhare liye</h2>
+
+      <figure>
+        <blockquote class="poem" lang="hi-Latn">
+          <p>
+            Agar dil likhunga to chali jaogi,<br>
+            Agar raat likhuga to dhal jaogi.
+          </p>
+
+          <p>
+            Agar wada likhuga to mukar jaogi,<br>
+            Mausam likhuga to badal jaogi.
+          </p>
+
+          <p>
+            Chalo tumhara naam sans rakh du,<br>
+            Jab tak rahogi sath rahogi,<br>
+            Jab jaogi toh mujhe bhi apne sath le jaogi…
+          </p>
+        </blockquote>
+
+        <figcaption>~lafzon_ka_safar_20</figcaption>
+      </figure>
+    </section>
+
+    <section class="page" aria-labelledby="future-title">
+      <h2 id="future-title">The life I picture with you</h2>
+
+      <p>
+        Tumne meri life mein ek alag sa sukoon laaya hai. Jab mera din
+        kharab hota hai, tum meri baat sunti ho aur mujhe feel hota hai ki
+        koi mujhe samajhta hai. Main chahta hoon ki tumhare difficult days
+        pe tumhe mere saath bhi waisa hi feel ho.
+      </p>
+
+      <p>
+        Kabhi kabhi main imagine karta hoon ki humara ghar kaisa hoga.
+        Sunday ko late uthna, chai banate hue decide karna ki aaj kya dekhein,
+        aur saalon baad bhi ek doosre ki wahi purani silly baaton pe hasna.
+        I want to see you fulfil your dreams and be there to celebrate the
+        things you’ve worked so hard for.
+      </p>
+
+      <p>
+        Aur agar kabhi hum dono apni little family chahein, I’d love to
+        build it with you. Kabhi sochta hoon ek chhoti si beti ho, tumhari
+        aankhon aur tumhari smile wali. Phir sochta hoon, tum dono mujhe
+        milke kitna tang karogi. 🎀❤️
+      </p>
+
+      <p>
+        Agar Allah humein ek zindagi saath de, I want to keep choosing you
+        through the easy days, the difficult conversations, and all the
+        years in between.
+      </p>
+    </section>
+
+    <section class="page" aria-labelledby="promise-title">
+      <h2 id="promise-title">Mera promise</h2>
+
+      <p>
+        I know it takes time to trust someone with something this big.
+        Main chahta hoon ki tum mere actions mein bhi wohi pyaar dekho jo
+        main aaj tumhe likh raha hoon. Jab main kuch keh doon, toh usse
+        nibhaun. Jab hum disagree karein, toh tumhari baat poori sunu.
+        Aur jab meri galti ho, toh usse maan kar cheezein theek karun.
+      </p>
+
+      <p>
+        If you believe in me and feel the same way, I want to be your last
+        love. Main tumhari khushi ka khayal rakhna chahta hoon. Aur jis din
+        tum khush na ho, us din bhi tumhara haath pakad kar tumhare paas
+        baithna chahta hoon.
+      </p>
+    </section>
+
+    <section class="page proposal" aria-labelledby="proposal-title">
+      <span class="ornament" aria-hidden="true">♡</span>
+      <h2 id="proposal-title">Ek last baat…</h2>
+
+      <p>
+        Jab main apne future ke baare mein sochta hoon, mujhe baar baar ek
+        hi cheez dikhti hai. Tum aur main, saath.
+      </p>
+
+      <details id="proposal">
+        <summary class="button">
+          <span class="when-closed">Ek baat poochun? 💌</span>
+          <span class="when-open">Mera sawaal ♡</span>
+        </summary>
+
+        <div class="answer">
+          <p class="question">Kya tum hamesha ke liye mera haath pakadogi?</p>
+
+          <p>
+            If that’s what you want too, I’d love to ask for your hand someday
+            and turn this little story of ours into a lifetime together. 💍❤️
+          </p>
+
+          <p class="signature">
+            I love youuuu, babyyyy.<br>
+            Forever yours,<br>
+            Your Boyfiiieeeeee 💗
+          </p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const progress = document.getElementById('read-progress');
+    const proposal = document.getElementById('proposal');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let progressFrame = 0;
+
+    function updateProgress() {
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const fraction = distance > 0 ? window.scrollY / distance : 0;
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, fraction))})`;
+      progressFrame = 0;
+    }
+
+    function queueProgressUpdate() {
+      if (!progressFrame) {
+        progressFrame = window.requestAnimationFrame(updateProgress);
+      }
+    }
+
+    window.addEventListener('scroll', queueProgressUpdate, { passive: true });
+    window.addEventListener('resize', queueProgressUpdate);
+    updateProgress();
+
+    proposal.addEventListener('toggle', () => {
+      queueProgressUpdate();
+      if (!proposal.open || reducedMotion.matches) return;
+
+      const button = proposal.querySelector('summary');
+      const bounds = button.getBoundingClientRect();
+      const centerX = bounds.left + bounds.width / 2;
+      const centerY = bounds.top + bounds.height / 2;
+      const hearts = document.createDocumentFragment();
+
+      for (let index = 0; index < 12; index += 1) {
+        const heart = document.createElement('span');
+        const angle = index * Math.PI * 2 / 12;
+        const distance = 55 + (index % 3) * 23;
+
+        heart.className = 'burst';
+        heart.textContent = index % 2 === 0 ? '♡' : '✧';
+        heart.setAttribute('aria-hidden', 'true');
+        heart.style.setProperty('--left', `${centerX}px`);
+        heart.style.setProperty('--top', `${centerY}px`);
+        heart.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+        heart.style.setProperty('--y', `${Math.sin(angle) * distance - 18}px`);
+        heart.style.setProperty('--turn', `${index * 18 - 90}deg`);
+        heart.addEventListener('animationend', () => heart.remove(), { once: true });
+        hearts.append(heart);
+      }
+
+      document.body.append(hearts);
+    });
+  </script>
 </body>
 </html>
